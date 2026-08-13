@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dashboard multidestino para el análisis de la demanda del producto trekking en Neuquén.">
+  <title>Observatorio turístico · Demanda de trekking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">OBSERVATORIO TURÍSTICO · PRODUCTO TREKKING</p>
+        <h1>Demanda de trekking</h1>
+        <p class="hero-copy">Perfil, organización del viaje y experiencia de quienes recorren circuitos de trekking en diferentes destinos neuquinos.</p>
+      </div>
+      <div class="hero-side">
+        <img src="../Proyecto_Demanda_Balneoterapia_Copahue/logo_neuquen.png" alt="Provincia del Neuquén">
+        <div><span>Base demostrativa integrada</span><strong id="baseCount">—</strong><small>Datos ficticios · diseño escalable</small></div>
+      </div>
+    </header>
+
+    <section class="filter-bar" aria-label="Filtros del dashboard">
+      <label>Región turística<select id="filterZone"><option value="">Todas</option></select></label>
+      <label>Destino<select id="filterDestination"><option value="">Todos</option></select></label>
+      <label>Circuito<select id="filterCircuit"><option value="">Todos</option></select></label>
+      <label>Residencia<select id="filterResidence"><option value="">Todas</option></select></label>
+      <label>Primera visita<select id="filterFirst"><option value="">Todas</option><option value="Sí">Sí</option><option value="No">No</option></select></label>
+      <button id="resetFilters" type="button">Limpiar</button>
+      <p id="filterSummary" aria-live="polite"></p>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi kpi-primary"><span>Encuestas visibles</span><strong id="kpiResponses">—</strong><small id="kpiShare">—</small></article>
+      <article class="kpi"><span>Primera visita</span><strong id="kpiFirst">—</strong><small>Captación de nueva demanda</small></article>
+      <article class="kpi"><span>Estadía media</span><strong id="kpiNights">—</strong><small id="kpiDayTrips">—</small></article>
+      <article class="kpi"><span>Experiencia general</span><strong id="kpiRating">—</strong><small>Promedio sobre 5</small></article>
+    </section>
+
+    <section class="insight-banner"><span>↗</span><div><p>LECTURA CLAVE</p><strong id="insightText">—</strong></div></section>
+
+    <section class="dashboard-grid">
+      <article class="panel panel-wide"><div class="panel-head"><div><p>MOTIVACIÓN</p><h2>Qué impulsa la visita</h2></div></div><div id="motivesChart" class="bar-chart"></div></article>
+      <article class="panel"><div class="panel-head"><div><p>PROCEDENCIA</p><h2>Origen de la demanda</h2></div></div><div id="originChart" class="bar-chart compact"></div></article>
+      <article class="panel"><div class="panel-head"><div><p>GRUPO DE VIAJE</p><h2>Con quién realizan la experiencia</h2></div></div><div id="partyChart" class="donut-wrap"></div></article>
+      <article class="panel"><div class="panel-head"><div><p>ORGANIZACIÓN</p><h2>Modalidad de la actividad</h2></div></div><div id="guideChart" class="bar-chart compact"></div></article>
+      <article class="panel"><div class="panel-head"><div><p>RESULTADO</p><h2>Cumplimiento del objetivo</h2></div></div><div id="completionChart" class="bar-chart compact"></div></article>
+      <article class="panel panel-full"><div class="panel-head"><div><p>EXPERIENCIA</p><h2>Valoración de atributos del destino</h2></div><span class="tag">Escala 1–5</span></div><div id="ratingsTable" class="ratings-table"></div></article>
+    </section>
+
+    <section class="methodology"><div><p>MODELO MULTIDESTINO</p><h2>Un producto, múltiples circuitos</h2></div><p>La base utiliza una estructura común para comparar la demanda de trekking entre destinos y circuitos: procedencia, estadía, motivación, modalidad del recorrido, cumplimiento y experiencia. Cada nuevo sendero puede incorporarse sin modificar la arquitectura del dashboard.</p></section>
+  </main>
+  <footer><span>Observatorio Turístico de Neuquén · Producto Trekking</span><span>Prototipo con datos ficticios · agosto de 2026</span></footer>
+  <script src="datos_demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
